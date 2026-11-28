@@ -223,6 +223,7 @@ def about():
 
 @public_bp.route("/contact")
 @public_bp.route("/hire-me")
+@limiter.limit("5 per hour", methods=["POST"])
 def contact():
     from app.forms.public import ContactForm
 

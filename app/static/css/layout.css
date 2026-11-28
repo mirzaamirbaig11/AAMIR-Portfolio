@@ -2380,3 +2380,17 @@ img.about-portrait-img.about-photo { aspect-ratio: 439 / 390; object-fit: cover;
 }
 .mobile-nav-link:hover, .mobile-nav-link.active { background: var(--yellow); padding-left: 16px !important; }
 .mobile-social .social-link { width: 48px; height: 48px; border-radius: 50%; }
+
+/* ---------- Mobile menu fixes (phone) ---------- */
+.mobile-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.mobile-close { color: var(--ink) !important; background: var(--card); border: 2px solid var(--ink); border-radius: 14px; }
+.mobile-close svg { stroke: var(--ink); }
+.mobile-nav-link { -webkit-tap-highlight-color: transparent; color: var(--ink) !important; }
+.mobile-nav-link:hover { background: transparent; padding-left: 10px !important; }      /* no sticky "hover" on phones */
+@media (hover: hover) { .mobile-nav-link:hover { background: rgba(253,216,53,.45); padding-left: 16px !important; } }
+.mobile-nav-link.active { background: var(--yellow) !important; padding-left: 16px !important; box-shadow: 4px 4px 0 var(--ink); }
+.mobile-nav-link.active::before { color: var(--ink); }
+.mobile-nav-link:focus { outline: none; }
+.mobile-nav-link:focus-visible { outline: 2px dashed var(--ink); outline-offset: 2px; }
+.nav-overlay .btn-hire { gap: 10px; font-size: 1.05rem; }
+.nav-overlay .btn-hire .icon-arrow { width: 20px; height: 20px; }

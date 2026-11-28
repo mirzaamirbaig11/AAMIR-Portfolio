@@ -11,4 +11,5 @@ login_manager = LoginManager()
 login_manager.login_view = "admin.login"
 login_manager.login_message = "Please log in to access the admin area."
 csrf = CSRFProtect()
-limiter = Limiter(key_func=get_remote_address, default_limits=["200 per day", "50 per hour"])
+# No global limit (it would also block CSS/images for normal visitors); limits are set per route.
+limiter = Limiter(key_func=get_remote_address, default_limits=[])
