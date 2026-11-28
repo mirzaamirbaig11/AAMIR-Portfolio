@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Inquiries | Admin | AAMIR°{% endblock %}
+
+{% block body_class %}admin-page{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation">
+        <header class="admin-sidebar-header">
+            <a href="{{ url_for('admin.dashboard') }}" class="admin-logo">
+                <span class="logo-text">AAMIR</span>
+                <span class="logo-degree">°</span>
+            </a>
+        </header>
+
+        <nav class="admin-sidebar-nav" aria-label="Admin sections">
+            <div class="admin-nav-section">
+                <h3 class="admin-nav-section-title">Dashboard</h3>
+                <ul class="admin-nav-list">
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.dashboard') }}" class="admin-nav-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                            Overview
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="admin-nav-section">
+                <h3 class="admin-nav-section-title">Content</h3>
+                <ul class="admin-nav-list">
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.projects_list') }}" class="admin-nav-link {% if 'projects' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                            Projects
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.skills_list') }}" class="admin-nav-link {% if 'skills' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            Skills
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.services_list') }}" class="admin-nav-link {% if 'services' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                            Services
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.inquiries_list') }}" class="admin-nav-link {% if 'inquiries' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            Inquiries
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="admin-nav-section">
+                <h3 class="admin-nav-section-title">Settings</h3>
+                <ul class="admin-nav-list">
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.profile_settings') }}" class="admin-nav-link {% if request.endpoint == 'admin.profile_settings' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Profile
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.website_settings') }}" class="admin-nav-link {% if request.endpoint == 'admin.website_settings' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            Website
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.social_links') }}" class="admin-nav-link {% if request.endpoint == 'admin.social_links' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            Social Links
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <footer class="admin-sidebar-footer">
+            <div class="admin-user-info">
+                <div class="admin-user-avatar">{{ session.get('user_email', 'A')[0].upper() }}</div>
+                <div class="admin-user-details">
+                    <div class="admin-user-name">{{ session.get('user_email', 'Admin') }}</div>
+                    <div class="admin-user-role">Administrator</div>
+                </div>
+            </div>
+            <form method="POST" action="{{ url_for('admin.logout') }}">
+                <button type="submit" class="admin-logout-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </button>
+            </form>
+        </footer>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main" role="main">
+        <header class="admin-header">
+            <div class="admin-header-left">
+                <h1 class="admin-header-title">Inquiries</h1>
+            </div>
+        </header>
+
+        <div class="admin-content">
+            <!-- Filters -->
+            <div class="admin-filters">
+                <form method="GET" class="admin-filter-form">
+                    <div class="filter-group">
+                        <select name="status" class="form-select filter-select">
+                            <option value="">All Status</option>
+                            <option value="new" {% if request.args.get('status') == 'new' %}selected{% endif %}>New</option>
+                            <option value="contacted" {% if request.args.get('status') == 'contacted' %}selected{% endif %}>Contacted</option>
+                            <option value="completed" {% if request.args.get('status') == 'completed' %}selected{% endif %}>Completed</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select name="sort" class="form-select filter-select">
+                            <option value="newest" {% if request.args.get('sort') == 'newest' %}selected{% endif %}>Newest First</option>
+                            <option value="oldest" {% if request.args.get('sort') == 'oldest' %}selected{% endif %}>Oldest First</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-secondary btn-sm">Filter</button>
+                    <a href="{{ url_for('admin.inquiries_list') }}" class="btn btn-ghost btn-sm">Clear</a>
+                </form>
+            </div>
+
+            <!-- Inquiries Table -->
+            <div class="admin-table-wrapper">
+                {% if inquiries %}
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Service</th>
+                            <th>Budget</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for inquiry in inquiries %}
+                        <tr class="{{ 'unread' if inquiry.status == 'new' else '' }}">
+                            <td>
+                                <strong>{{ inquiry.full_name }}</strong>
+                            </td>
+                            <td>
+                                <a href="mailto:{{ inquiry.email }}">{{ inquiry.email }}</a>
+                            </td>
+                            <td>{{ inquiry.service or '—' }}</td>
+                            <td>{{ inquiry.budget or '—' }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('admin.inquiry_update', id=inquiry.id) }}" style="display: inline;">
+                                    <select name="status" class="status-select {{ inquiry.status }}" onchange="this.form.submit()">
+                                        <option value="new" {% if inquiry.status == 'new' %}selected{% endif %}>New</option>
+                                        <option value="contacted" {% if inquiry.status == 'contacted' %}selected{% endif %}>Contacted</option>
+                                        <option value="completed" {% if inquiry.status == 'completed' %}selected{% endif %}>Completed</option>
+                                    </select>
+                                </form>
+                            </td>
+                            <td>{{ inquiry.created_at.strftime('%b %d, %Y %H:%M') }}</td>
+                            <td class="actions">
+                                <a href="{{ url_for('admin.inquiry_detail', id=inquiry.id) }}" class="btn-icon" title="View Details">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                </a>
+                                <form method="POST" action="{{ url_for('admin.inquiry_delete', id=inquiry.id) }}" class="inline-form" onsubmit="return confirm('Delete this inquiry?')">
+                                    <button type="submit" class="btn-icon btn-danger" title="Delete">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <h3>No inquiries yet</h3>
+                    <p>Inquiries from the contact form will appear here.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

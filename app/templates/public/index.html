@@ -1,0 +1,385 @@
+{% extends "base.html" %}
+
+{% block title %}{{ profile.hero_heading if profile else 'TURNING IDEAS INTO DIGITAL REALITY.' }} | AAMIR°{% endblock %}
+
+{% block body_class %}page-home{% endblock %}
+
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">{% endblock %}
+
+{% block content %}
+<!-- Hero Section (matches docs/design-reference.png) -->
+<section class="hx-hero" aria-labelledby="hero-heading">
+    <div class="hx-grid">
+        <div class="hx-left">
+            <div class="hx-badge" data-reveal>
+                <span class="hx-dot" aria-hidden="true"></span>
+                <span>{{ profile.hero_badge_text if profile and profile.hero_badge_text else 'Freelance Developer' }}</span>
+            </div>
+
+            <div class="hx-title" data-reveal>
+                <h1 id="hero-heading" class="hx-h1">
+                    <span class="hx-line">TURNING IDEAS</span>
+                    <span class="hx-line">INTO DIGITAL</span>
+                    <span class="hx-line hx-line-last">REALITY.<svg class="hx-brush" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 8, 120 6, 180 9 S 270 14, 296 8" fill="none" stroke="var(--yellow)" stroke-width="9" stroke-linecap="round"/></svg></span>
+                </h1>
+                <p class="hx-desc">{{ profile.hero_description if profile and profile.hero_description else 'I design and develop modern websites and mobile applications that help businesses grow, connect with customers and turn ideas into reality.' }}</p>
+            </div>
+
+            <div class="hx-buttons" data-reveal>
+                <a href="{{ url_for('public.projects') }}" class="hx-btn hx-btn-dark">
+                    <span>Explore My Work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                <a href="{{ url_for('public.contact') }}" class="hx-btn hx-btn-outline">
+                    <span>Let's Work Together</span>
+                    <span class="hx-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hx-right" data-reveal>
+            <div class="hx-portrait">
+                <div class="hx-portrait-shadow" aria-hidden="true"></div>
+                <div class="hx-portrait-bg" aria-hidden="true"></div>
+                {% if profile and profile.portrait_path and static_exists(profile.portrait_path) %}
+                <img src="{{ url_for('static', filename=profile.portrait_path) }}" alt="{{ profile.name if profile else 'Aamir' }} - Full-Stack Developer portrait" class="hx-portrait-img" loading="eager" width="520" height="560">
+                {% else %}
+                <div class="hx-portrait-img hx-portrait-fallback" aria-hidden="true"><span>A°</span></div>
+                {% endif %}
+                <svg class="hx-sparkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C 12.8 7.5, 16.5 11.2, 24 12 C 16.5 12.8, 12.8 16.5, 12 24 C 11.2 16.5, 7.5 12.8, 0 12 C 7.5 11.2, 11.2 7.5, 12 0 Z" fill="var(--ink)"/></svg>
+                <div class="hx-card">
+                    <span class="hx-card-dot" aria-hidden="true"></span>
+                    <strong>{{ profile.name if profile else 'Aamir' }}</strong>
+                    <span>{{ profile.designation if profile else 'Full-Stack Developer' }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hx-bottom" data-reveal>
+            <div class="hx-stats">
+                <div class="hx-stat"><strong>{{ stats.projects if stats else 0 }}</strong><span>Projects</span></div>
+                <div class="hx-stat"><strong>{{ stats.skills if stats else 0 }}</strong><span>Skills</span></div>
+                <div class="hx-stat"><strong>2</strong><span>Web + Mobile</span></div>
+            </div>
+            {% if hero_skills %}
+            <span class="hx-vline" aria-hidden="true"></span>
+            <div class="hx-tech">
+                <p class="hx-tech-label">TECH STACK</p>
+                <ul class="hx-tech-icons">
+                    {% for skill in hero_skills %}
+                    <li class="hx-tech-tile" title="{{ skill.name }}">
+                        {% if skill.icon_key %}
+                        <i class="devicon devicon-{{ 'react' if skill.icon_key == 'reactnative' else skill.icon_key }}-plain colored" aria-hidden="true"></i>
+                        {% else %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#00758F" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+                        {% endif %}
+                        <span class="sr-only">{{ skill.name }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Work -->
+<section class="hx-featured" aria-labelledby="featured-heading">
+    <div class="hx-featured-grid">
+        <header class="hx-featured-head" data-reveal>
+            <p class="hx-eyebrow"><span class="hx-ydot" aria-hidden="true"></span>FEATURED WORK</p>
+            <h2 id="featured-heading" class="hx-h2">SELECTED<br><span class="hx-line-last">PROJECTS.<svg class="hx-brush" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 8, 120 6, 180 9 S 270 14, 296 8" fill="none" stroke="var(--yellow)" stroke-width="9" stroke-linecap="round"/></svg></span></h2>
+            <a href="{{ url_for('public.projects') }}" class="hx-all-link">View all projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </header>
+
+        {% if featured_projects %}
+        <div class="hx-cards">
+            {% for project in featured_projects %}
+            <a href="{{ url_for('public.project_detail', slug=project.slug) }}" class="hx-pcard" data-reveal style="--cover: {{ project.card_color or '#FDD835' }}" aria-label="View {{ project.name }} project details">
+                <div class="hx-pcard-media">
+                    {% if project.thumbnail_path and static_exists(project.thumbnail_path) %}
+                    <img src="{{ url_for('static', filename=project.thumbnail_path) }}" alt="{{ project.name }} preview" loading="lazy" width="400" height="230">
+                    {% else %}
+                    <div class="project-cover hx-cover" aria-hidden="true">
+                        <span class="project-cover-dots"><i></i><i></i><i></i></span>
+                        <span class="project-cover-name">{{ project.name }}</span>
+                    </div>
+                    {% endif %}
+                    {% if project.is_concept %}<span class="hx-concept">CONCEPT</span>{% endif %}
+                </div>
+                <div class="hx-pcard-foot">
+                    <span class="hx-plogo" aria-hidden="true">{{ project.name[:1] }}</span>
+                    <span class="hx-ptext">
+                        <strong>{{ project.name }}</strong>
+                        <small>{{ (project.short_description or (project.category.name if project.category else ''))|truncate(46, True, '…') }}</small>
+                    </span>
+                    <span class="hx-parrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="card" style="padding:60px;text-align:center;">
+            <p style="color:var(--muted);">No featured projects yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Services Preview -->
+<section class="services-preview" aria-labelledby="services-heading">
+    <div class="container">
+        <header class="section-header" data-reveal>
+            <span class="section-badge badge" style="border-color:var(--yellow);background:transparent;color:var(--yellow);">SERVICES</span>
+            <h2 id="services-heading" class="section-main-heading underline-yellow" style="color:var(--cream);">WHAT I BUILD.</h2>
+        </header>
+
+        {% from "components/service_icons.html" import service_icon, service_color %}
+        {% if services %}
+        <div class="services-grid">
+            {% for service in services %}
+            <article class="service-card" data-reveal style="--svc: {{ service_color(service.icon_key) }}">
+                <div class="service-card-icon">
+                        {{ service_icon(service.icon_key) }}
+                    </div>
+                <h3 class="service-card-title">{{ service.title }}</h3>
+                <p class="service-card-desc">{{ service.description or 'Custom solution tailored to your needs.' }}</p>
+                <ul class="service-card-features">
+                    {% for feature in service.feature_list[:3] %}
+                    <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+                <a href="{{ url_for('public.contact', service=service.slug) }}" class="service-card-link">
+                    Get a Quote
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div style="text-align:center;margin-top:48px;" data-reveal>
+            <a href="{{ url_for('public.services') }}" class="btn btn-secondary btn-lg">View All Services</a>
+        </div>
+    </div>
+</section>
+
+<!-- About Preview -->
+<section class="about-preview" aria-labelledby="about-heading">
+    <div class="container">
+        <div class="about-preview-inner">
+            <div class="about-portrait" data-reveal>
+                {% if static_exists('images/about-photo.gif') %}
+                <img src="{{ url_for('static', filename='images/about-photo.gif') }}" alt="{{ profile.name if profile else 'Aamir' }} coding at his desk" class="about-portrait-img about-photo" loading="lazy" width="439" height="390">
+                {% elif profile and profile.portrait_path and static_exists(profile.portrait_path) %}
+                <img src="{{ url_for('static', filename=profile.portrait_path) }}" alt="{{ profile.name }} - Developer portrait" class="about-portrait-img" loading="lazy">
+                {% else %}
+                <div class="about-portrait-img portrait-fallback" aria-hidden="true"><span>A°</span></div>
+                {% endif %}
+                <div class="about-portrait-info">
+                    <span class="status-dot online" aria-hidden="true"></span>
+                    <div class="info-name">{{ profile.name if profile else 'Aamir' }}</div>
+                    <div class="info-title">{{ profile.designation if profile else 'Full-Stack Developer' }}</div>
+                </div>
+            </div>
+
+            <div class="about-content" data-reveal>
+                <header class="section-header">
+                    <span class="section-badge badge">ABOUT</span>
+                    <h2 id="about-heading" class="section-main-heading underline-yellow">{{ profile.about_title if profile and profile.about_title else 'THE DEVELOPER BEHIND THE IDEAS.' }}</h2>
+                </header>
+
+                <p class="about-intro">{{ profile.about_intro if profile and profile.about_intro else "I'm Aamir, a developer passionate about building useful digital products, beautiful interfaces and powerful web experiences." }}</p>
+
+                <div class="about-body">
+                    {{ profile.about_body if profile and profile.about_body else "With expertise spanning full-stack development, mobile applications, and e-commerce solutions, I help businesses transform their ideas into reality. I believe in clean code, thoughtful design, and building products that make a difference." }}
+                </div>
+
+                <div class="approach-section">
+                    <h3 class="approach-title">My Approach</h3>
+                    <p class="approach-text">{{ profile.approach_text if profile and profile.approach_text else "I start by understanding your vision and business goals. Then I design and develop solutions that are scalable, maintainable, and delightful to use. Every project gets the same attention to detail, whether it's a simple landing page or a complex web application." }}</p>
+                </div>
+
+                <a href="{{ url_for('public.about') }}" class="btn btn-primary btn-lg">
+                    <span>Read Full Story</span>
+                    <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Preview -->
+<section class="skills-preview" aria-labelledby="skills-heading">
+    <div class="container">
+        <header class="section-header" data-reveal>
+            <span class="section-badge badge" style="border-color:var(--yellow);background:transparent;color:var(--yellow);">SKILLS</span>
+            <h2 id="skills-heading" class="section-main-heading underline-yellow" style="color:var(--cream);">TECHNOLOGIES I WORK WITH.</h2>
+        </header>
+
+        {% from "components/skill_colors.html" import brand_colors %}
+        {% set cat_colors = {'Programming': '#3776AB', 'Frontend': '#E34F26', 'Backend': '#009688', 'Database': '#4169E1', 'Tools': '#F05032'} %}
+        {% set skill_categories = {} %}
+        {% for skill in (all_skills or hero_skills) %}
+            {% set cat_name = skill.category.name %}
+            {% if cat_name not in skill_categories %}
+                {% set _ = skill_categories.update({cat_name: []}) %}
+            {% endif %}
+            {% set _ = skill_categories[cat_name].append(skill) %}
+        {% endfor %}
+
+        <div class="skills-grid">
+            {% for cat_name, skills in skill_categories.items() %}
+            <div class="skill-category-card" data-reveal style="--cat: {{ cat_colors.get(cat_name, '#FDD835') }}">
+                <h3 class="skill-category-title">{{ cat_name }} <span class="skill-count">{{ skills|length }}</span></h3>
+                <div class="skill-tags">
+                    {% for skill in skills %}
+                    <span class="skill-tag" style="--brand: {{ brand_colors.get(skill.icon_key, '#FDD835') }}">
+                        {% if skill.icon_key and skill.icon_key not in ['restapi', 'sqlalchemy'] %}<i class="devicon devicon-{{ 'react' if skill.icon_key == 'reactnative' else skill.icon_key }}-plain colored" aria-hidden="true"></i>{% else %}<span class="skill-dot" aria-hidden="true"></span>{% endif %}
+                        {{ skill.name }}
+                    </span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div style="text-align:center;margin-top:48px;" data-reveal>
+            <a href="{{ url_for('public.about') }}" class="btn btn-secondary btn-lg" style="background:transparent;border-color:var(--yellow);color:var(--yellow);">View All Skills</a>
+        </div>
+    </div>
+</section>
+
+<!-- Work Process -->
+<section class="work-process" aria-labelledby="process-heading">
+    <div class="container">
+        <header class="section-header" data-reveal>
+            <span class="section-badge badge">PROCESS</span>
+            <h2 id="process-heading" class="section-main-heading underline-yellow">HOW I WORK.</h2>
+        </header>
+
+        <div class="process-steps">
+            <div class="process-step" data-reveal style="--step: #2563EB">
+                <div class="process-step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </div>
+                <h3 class="process-step-title">Discover</h3>
+                <p class="process-step-desc">Understand your vision, goals, and requirements through deep conversation and research.</p>
+            </div>
+            <div class="process-step" data-reveal style="--step: #DB2777">
+                <div class="process-step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                </div>
+                <h3 class="process-step-title">Design</h3>
+                <p class="process-step-desc">Create wireframes, prototypes, and visual designs that bring your idea to life.</p>
+            </div>
+            <div class="process-step" data-reveal style="--step: #7C3AED">
+                <div class="process-step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 18 2 12 8 6"/></svg>
+                </div>
+                <h3 class="process-step-title">Develop</h3>
+                <p class="process-step-desc">Build with clean, maintainable code using modern technologies and best practices.</p>
+            </div>
+            <div class="process-step" data-reveal style="--step: #16A34A">
+                <div class="process-step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <h3 class="process-step-title">Deliver</h3>
+                <p class="process-step-desc">Launch your product and provide ongoing support for continued success.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Band -->
+<section class="cta-band" aria-labelledby="cta-heading">
+    <div class="cta-inner">
+        <h2 id="cta-heading" class="cta-heading">HAVE AN IDEA? <span class="cta-highlight">LET'S BUILD IT.</span></h2>
+        <div class="cta-buttons">
+            <a href="{{ url_for('public.contact') }}" class="btn btn-yellow btn-lg">
+                <span>Start a Project</span>
+                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="{{ url_for('public.projects') }}" class="btn btn-secondary btn-lg" style="background:transparent;color:var(--cream);border-color:var(--cream);">Explore My Work</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* 3D hero portrait: mouse on laptop, finger drag + phone tilt (gyroscope) on mobile, gentle sway when idle */
+(function () {
+    var wrap = document.querySelector('.hx-right');
+    var card = document.querySelector('.hx-portrait');
+    if (!wrap || !card) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var target = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
+    var source = 'idle', lastInput = 0, t0 = performance.now();
+    var isPhone = window.matchMedia('(max-width: 1024px)').matches;
+    var clamp = function (v) { return Math.max(-1, Math.min(1, v)); };
+
+    function fromPoint(clientX, clientY) {
+        var r = wrap.getBoundingClientRect();
+        target.x = clamp(((clientX - r.left) / r.width - 0.5) * 2);
+        target.y = clamp(((clientY - r.top) / r.height - 0.5) * 2);
+        lastInput = performance.now();
+    }
+    /* mouse (laptop) + finger (phone) */
+    wrap.addEventListener('pointermove', function (e) { source = 'pointer'; fromPoint(e.clientX, e.clientY); });
+    wrap.addEventListener('pointerdown', function (e) { source = 'pointer'; fromPoint(e.clientX, e.clientY); askMotion(); });
+    wrap.addEventListener('pointerleave', function () { source = 'idle'; });
+    wrap.addEventListener('touchmove', function (e) {
+        if (e.touches[0]) { source = 'pointer'; fromPoint(e.touches[0].clientX, e.touches[0].clientY); }
+    }, { passive: true });
+    wrap.addEventListener('touchend', function () { source = 'idle'; });
+
+    /* phone tilt (gyroscope) */
+    var base = null;
+    function onTilt(e) {
+        if (e.gamma == null || e.beta == null) return;
+        if (!base) base = { g: e.gamma, b: e.beta };
+        if (source === 'pointer' && performance.now() - lastInput < 1200) return;
+        source = 'tilt';
+        target.x = clamp((e.gamma - base.g) / 25);
+        target.y = clamp((e.beta - base.b) / 25);
+    }
+    var motionAsked = false;
+    function askMotion() {             /* iPhone needs one tap to allow motion */
+        if (motionAsked || typeof DeviceOrientationEvent === 'undefined') return;
+        motionAsked = true;
+        if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+            DeviceOrientationEvent.requestPermission().then(function (s) {
+                if (s === 'granted') window.addEventListener('deviceorientation', onTilt);
+            }).catch(function () {});
+        }
+    }
+    if (isPhone && typeof DeviceOrientationEvent !== 'undefined' &&
+        typeof DeviceOrientationEvent.requestPermission !== 'function') {
+        window.addEventListener('deviceorientation', onTilt);   /* Android: works without asking */
+    }
+
+    function frame(now) {
+        if (source === 'idle' || (source === 'pointer' && now - lastInput > 1500 && isPhone)) {
+            source = source === 'tilt' ? 'tilt' : 'idle';
+            if (source === 'idle') {
+                var t = (now - t0) / 1000;
+                var amp = isPhone ? 0.8 : 0.55;
+                target.x = Math.sin(t * 0.9) * amp;
+                target.y = Math.sin(t * 0.65 + 1) * amp * 0.55;
+            }
+        }
+        cur.x += (target.x - cur.x) * 0.09;
+        cur.y += (target.y - cur.y) * 0.09;
+        var maxY = isPhone ? 20 : 16, maxX = isPhone ? 14 : 12;
+        card.style.setProperty('--ry', (cur.x * maxY).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', (-cur.y * maxX).toFixed(2) + 'deg');
+        card.style.setProperty('--mx', cur.x.toFixed(3));
+        card.style.setProperty('--my', cur.y.toFixed(3));
+        card.style.setProperty('--gx', (50 + cur.x * 40).toFixed(1) + '%');
+        card.style.setProperty('--gy', (40 + cur.y * 40).toFixed(1) + '%');
+        requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+})();
+</script>
+{% endblock %}

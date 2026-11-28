@@ -1,0 +1,67 @@
+/* ============================================================
+   AAMIR° — Design tokens
+   ============================================================ */
+:root {
+  /* Core palette */
+  --cream: #F6EEDF;
+  --ink: #0B0B0B;
+  --yellow: #FDD835;
+  --lime: #9BE22B;
+  --card: #FFFFFF;
+
+  /* Frame */
+  --frame-border: 14px solid var(--ink);
+  --frame-radius: 36px;
+  --frame-gap: 16px;
+
+  /* Buttons */
+  --btn-radius: 999px;
+  --btn-height: 52px;
+
+  /* Cards */
+  --card-radius: 18px;
+  --card-border: 1.5px solid var(--ink);
+
+  /* Typography */
+  --font-display: "Anton", "Arial Black", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  /* Sizes */
+  --max-width: 1400px;
+  --nav-height: 64px;
+
+  /* Z-index */
+  --z-nav: 1000;
+  --z-overlay: 900;
+  --z-modal: 1100;
+  --z-float: 50;
+
+  /* Animations */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 0.5s;
+}
+
+/* Light mode (default) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --cream: #F6EEDF;
+    --ink: #0B0B0B;
+    --yellow: #FDD835;
+    --lime: #9BE22B;
+    --card: #FFFFFF;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animation-duration: 0.01ms;
+    --animation-iteration-count: 1;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

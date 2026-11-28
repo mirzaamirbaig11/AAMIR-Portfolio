@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Admin | AAMIR°{% endblock %}
+
+{% block body_class %}admin-page{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation">
+        <header class="admin-sidebar-header">
+            <a href="{{ url_for('admin.dashboard') }}" class="admin-logo">
+                <span class="logo-text">AAMIR</span>
+                <span class="logo-degree">°</span>
+            </a>
+        </header>
+
+        <nav class="admin-sidebar-nav" aria-label="Admin sections">
+            <div class="admin-nav-section">
+                <h3 class="admin-nav-section-title">Dashboard</h3>
+                <ul class="admin-nav-list">
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.dashboard') }}" class="admin-nav-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                            Overview
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="admin-nav-section">
+                <h3 class="admin-nav-section-title">Content</h3>
+                <ul class="admin-nav-list">
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.projects_list') }}" class="admin-nav-link {% if 'projects' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                            Projects
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.skills_list') }}" class="admin-nav-link {% if 'skills' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            Skills
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.services_list') }}" class="admin-nav-link {% if 'services' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                            Services
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.inquiries_list') }}" class="admin-nav-link {% if 'inquiries' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            Inquiries
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="admin-nav-section">
+                <h3 class="admin-nav-section-title">Settings</h3>
+                <ul class="admin-nav-list">
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.profile_settings') }}" class="admin-nav-link {% if request.endpoint == 'admin.profile_settings' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Profile
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.website_settings') }}" class="admin-nav-link {% if request.endpoint == 'admin.website_settings' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            Website
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.social_links') }}" class="admin-nav-link {% if request.endpoint == 'admin.social_links' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            Social Links
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <footer class="admin-sidebar-footer">
+            <div class="admin-user-info">
+                <div class="admin-user-avatar">{{ session.get('user_email', 'A')[0].upper() }}</div>
+                <div class="admin-user-details">
+                    <div class="admin-user-name">{{ session.get('user_email', 'Admin') }}</div>
+                    <div class="admin-user-role">Administrator</div>
+                </div>
+            </div>
+            <form method="POST" action="{{ url_for('admin.logout') }}">
+                <button type="submit" class="admin-logout-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </button>
+            </form>
+        </footer>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main" role="main">
+        <header class="admin-header">
+            <h1 class="admin-header-title">Dashboard</h1>
+            <div class="admin-header-actions">
+                <a href="{{ url_for('public.index') }}" target="_blank" class="btn btn-ghost btn-sm">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    View Site
+                </a>
+            </div>
+        </header>
+
+        <div class="admin-content">
+            <!-- Stats Cards -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-card-icon yellow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                    </div>
+                    <div class="stat-card-info">
+                        <div class="stat-card-number">{{ project_count or 0 }}</div>
+                        <div class="stat-card-label">Published Projects</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-icon lime">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="stat-card-info">
+                        <div class="stat-card-number">{{ skill_count or 0 }}</div>
+                        <div class="stat-card-label">Published Skills</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    </div>
+                    <div class="stat-card-info">
+                        <div class="stat-card-number">{{ service_count or 0 }}</div>
+                        <div class="stat-card-label">Published Services</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-icon" style="background: #E3F2FD; border-color: #1565C0; color: #1565C0;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <div class="stat-card-info">
+                        <div class="stat-card-number">{{ new_inquiries|length }}</div>
+                        <div class="stat-card-label">New Inquiries</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Items -->
+            <section class="admin-page-header">
+                <h2 class="admin-page-title">Recent Activity</h2>
+            </section>
+
+            <div class="recent-items">
+                {% if recent_items %}
+                {% for recent in recent_items %}
+                <div class="recent-item-card">
+                    <div class="recent-item-header">
+                        <span class="recent-item-type">{{ recent.model }}</span>
+                        <span class="recent-item-date">{{ recent.item.updated_at.strftime('%b %d, %Y') if recent.item.updated_at else '—' }}</span>
+                    </div>
+                    <h3 class="recent-item-title">
+                        {% if recent.model == 'Project' %}
+                        <a href="{{ url_for('admin.project_edit', id=recent.item.id) }}">{{ recent.item.name }}</a>
+                        {% elif recent.model == 'Skill' %}
+                        <a href="{{ url_for('admin.skill_edit', id=recent.item.id) }}">{{ recent.item.name }}</a>
+                        {% elif recent.model == 'Service' %}
+                        <a href="{{ url_for('admin.service_edit', id=recent.item.id) }}">{{ recent.item.title }}</a>
+                        {% endif %}
+                    </h3>
+                    <p class="recent-item-meta">Last updated</p>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="recent-item-card" style="grid-column: 1 / -1; text-align: center; padding: 60px;">
+                    <p style="color: var(--muted);">No recent activity</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Latest Inquiries -->
+            <section class="admin-page-header" style="margin-top: 48px;">
+                <h2 class="admin-page-title">Latest Inquiries</h2>
+            </section>
+
+            <div class="admin-table-wrapper">
+                {% if new_inquiries %}
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for inquiry in new_inquiries %}
+                        <tr>
+                            <td>{{ inquiry.full_name }}</td>
+                            <td>{{ inquiry.email }}</td>
+                            <td>{{ inquiry.service }}</td>
+                            <td>{{ inquiry.created_at.strftime('%b %d, %Y') }}</td>
+                            <td class="actions">
+                                <a href="{{ url_for('admin.inquiry_detail', id=inquiry.id) }}" class="btn-icon" title="View">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div style="padding: 48px; text-align: center;">
+                    <p style="color: var(--muted);">No new inquiries</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

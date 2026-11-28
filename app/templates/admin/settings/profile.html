@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}Profile Settings | Admin | AAMIR°{% endblock %}
+
+{% block body_class %}admin-page{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation">
+        <header class="admin-sidebar-header">
+            <a href="{{ url_for('admin.dashboard') }}" class="admin-logo">
+                <span class="logo-text">AAMIR</span>
+                <span class="logo-degree">°</span>
+            </a>
+        </header>
+
+        <nav class="admin-sidebar-nav" aria-label="Admin sections">
+            <div class="admin-nav-section">
+                <h3 class="admin-nav-section-title">Dashboard</h3>
+                <ul class="admin-nav-list">
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.dashboard') }}" class="admin-nav-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                            Overview
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="admin-nav-section">
+                <h3 class="admin-nav-section-title">Content</h3>
+                <ul class="admin-nav-list">
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.projects_list') }}" class="admin-nav-link {% if 'projects' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                            Projects
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.skills_list') }}" class="admin-nav-link {% if 'skills' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            Skills
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.services_list') }}" class="admin-nav-link {% if 'services' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                            Services
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.inquiries_list') }}" class="admin-nav-link {% if 'inquiries' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            Inquiries
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="admin-nav-section">
+                <h3 class="admin-nav-section-title">Settings</h3>
+                <ul class="admin-nav-list">
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.profile_settings') }}" class="admin-nav-link {% if request.endpoint == 'admin.profile_settings' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Profile
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.website_settings') }}" class="admin-nav-link {% if request.endpoint == 'admin.website_settings' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            Website
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.social_links') }}" class="admin-nav-link {% if request.endpoint == 'admin.social_links' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            Social Links
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <footer class="admin-sidebar-footer">
+            <div class="admin-user-info">
+                <div class="admin-user-avatar">{{ session.get('user_email', 'A')[0].upper() }}</div>
+                <div class="admin-user-details">
+                    <div class="admin-user-name">{{ session.get('user_email', 'Admin') }}</div>
+                    <div class="admin-user-role">Administrator</div>
+                </div>
+            </div>
+            <form method="POST" action="{{ url_for('admin.logout') }}">
+                <button type="submit" class="admin-logout-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </button>
+            </form>
+        </footer>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main" role="main">
+        <header class="admin-header">
+            <div class="admin-header-left">
+                <h1 class="admin-header-title">Profile Settings</h1>
+            </div>
+        </header>
+
+        <div class="admin-content">
+            <form method="POST" action="{{ url_for('admin.profile_update') }}" class="admin-form" novalidate>
+                {{ form.hidden_tag() if form else '' }}
+
+                <div class="form-section">
+                    <h2 class="form-section-title">Basic Information</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" name="name" id="name" class="form-input" value="{{ profile.name if profile else '' }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="designation" class="form-label">Designation</label>
+                            <input type="text" name="designation" id="designation" class="form-input" value="{{ profile.designation if profile else '' }}" required placeholder="e.g., Full-Stack Developer">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="portrait_path" class="form-label">Portrait Path</label>
+                        <input type="text" name="portrait_path" id="portrait_path" class="form-input" value="{{ profile.portrait_path if profile else '' }}" placeholder="/images/portrait.webp">
+                        <p class="form-hint">Path to your portrait image (relative to static folder). Recommended: 400x400px WebP.</p>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="form-section-title">Hero Section</h2>
+
+                    <div class="form-group">
+                        <label for="hero_badge_text" class="form-label">Hero Badge Text</label>
+                        <input type="text" name="hero_badge_text" id="hero_badge_text" class="form-input" value="{{ profile.hero_badge_text if profile else '' }}" placeholder="e.g., FOR HIRE">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hero_heading" class="form-label">Hero Heading</label>
+                        <textarea name="hero_heading" id="hero_heading" class="form-textarea" rows=3 required placeholder="I build digital products that matter.">{{ profile.hero_heading if profile else '' }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hero_description" class="form-label">Hero Description</label>
+                        <textarea name="hero_description" id="hero_description" class="form-textarea" rows=4 placeholder="A brief tagline or intro...">{{ profile.hero_description if profile else '' }}</textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="form-section-title">About Section</h2>
+
+                    <div class="form-group">
+                        <label for="about_title" class="form-label">About Title</label>
+                        <input type="text" name="about_title" id="about_title" class="form-input" value="{{ profile.about_title if profile else '' }}" required placeholder="e.g., ABOUT ME">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="about_intro" class="form-label">About Intro</label>
+                        <textarea name="about_intro" id="about_intro" class="form-textarea" rows=3 required placeholder="Short introduction...">{{ profile.about_intro if profile else '' }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="about_body" class="form-label">About Body</label>
+                        <textarea name="about_body" id="about_body" class="form-textarea" rows=6 placeholder="Full about content...">{{ profile.about_body if profile else '' }}</textarea>
+                        <p class="form-hint">Supports basic HTML. Displayed on the About page.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="approach_text" class="form-label">Approach Text</label>
+                        <textarea name="approach_text" id="approach_text" class="form-textarea" rows=4 placeholder="Your approach/methodology...">{{ profile.approach_text if profile else '' }}</textarea>
+                        <p class="form-hint">Displayed in the "My Approach" section on the About page.</p>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <span>Save Profile</span>
+                        <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+{% endblock %}

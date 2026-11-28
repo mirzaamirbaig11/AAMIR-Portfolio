@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.name }} | AAMIR°{% endblock %}
+
+{% block body_class %}page-inner project-detail-page{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Dynamic card color from project */
+    :root {
+        --project-color: {{ project.card_color or '#4A90E2' }};
+    }
+    .project-detail-hero::before {
+        background: var(--project-color);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Project Hero -->
+<header class="project-detail-hero">
+    {% if project.thumbnail_path %}
+    <img src="{{ url_for('static', filename=project.thumbnail_path) }}" alt="" class="project-detail-hero-image" loading="eager">
+    {% else %}
+    <div class="project-detail-hero-image" style="display:flex;align-items:center;justify-content:center;background:var(--project-color);color:var(--ink);font-family:var(--font-display);font-size:3rem;">{{ project.name }}</div>
+    {% endif %}
+    <div class="project-detail-hero-overlay">
+        <div class="container">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+                <span class="project-detail-category">{{ project.category.name if project.category else 'Project' }}</span>
+                {% if project.is_concept %}
+                <span class="concept-badge">CONCEPT</span>
+                {% endif %}
+            </div>
+            <h1 class="project-detail-title">{{ project.name }}</h1>
+            <div class="project-detail-meta">
+                {% if project.technologies %}
+                <span>{{ project.technologies|length }} technologies</span>
+                {% endif %}
+                {% if project.live_url %}<span>Live</span>{% endif %}
+                {% if project.demo_url %}<span>Demo</span>{% endif %}
+                {% if project.github_url %}<span>Source</span>{% endif %}
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Project Content -->
+<div class="project-detail-content">
+    <main class="project-detail-main">
+        <!-- Description -->
+        {% if project.short_description or project.long_description %}
+        <section class="project-detail-section">
+            <h2 class="project-detail-section-title">Overview</h2>
+            {% if project.short_description %}
+            <p class="project-detail-description">{{ project.short_description }}</p>
+            {% endif %}
+            {% if project.long_description %}
+            <p class="project-detail-description">{{ project.long_description }}</p>
+            {% endif %}
+        </section>
+        {% endif %}
+
+        <!-- Features -->
+        {% if project.feature_list %}
+        <section class="project-detail-section">
+            <h2 class="project-detail-section-title">Key Features</h2>
+            <ul class="project-detail-features">
+                {% for feature in project.feature_list %}
+                <li>{{ feature }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <!-- Technologies -->
+        {% if project.technologies %}
+        <section class="project-detail-section">
+            <h2 class="project-detail-section-title">Technologies</h2>
+            <div class="project-detail-tech">
+                {% for tech in project.technologies %}
+                <span class="tech-tag">{{ tech.name }}</span>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Gallery -->
+        {% if project.images %}
+        <section class="project-detail-section project-gallery">
+            <h2 class="project-detail-section-title">Screenshots</h2>
+            <div class="gallery-grid" role="list">
+                {% for image in project.images %}
+                <figure class="gallery-item" role="listitem">
+                    <img src="{{ url_for('static', filename=image.image_path) }}" alt="{{ image.caption or project.name ~ ' screenshot' }}" loading="lazy">
+                    {% if image.caption %}
+                    <figcaption style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(to top,rgba(0,0,0,0.8),transparent);color:white;font-size:0.8rem;">{{ image.caption }}</figcaption>
+                    {% endif %}
+                </figure>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Lightbox -->
+        {% if project.images %}
+        <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image gallery">
+            <button class="lightbox-close" aria-label="Close gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            <button class="lightbox-nav lightbox-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <img class="lightbox-content" src="" alt="">
+            <button class="lightbox-nav lightbox-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+        {% endif %}
+    </main>
+
+    <!-- Sidebar -->
+    <aside class="project-detail-sidebar">
+        <!-- Links -->
+        <div class="sidebar-card">
+            <h3 class="sidebar-title">Links</h3>
+            <div class="project-links">
+                {% if project.live_url %}
+                <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="project-link-btn primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    <span>Visit Live Website</span>
+                </a>
+                {% endif %}
+                {% if project.demo_url %}
+                <a href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                    <span>View Demo</span>
+                </a>
+                {% endif %}
+                {% if project.github_url %}
+                <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.605-3.369-1.343-3.369-1.343-.454-1.157-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.53 2.341 1.088 2.91.832.092-.646.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                    <span>View Source Code</span>
+                </a>
+                {% endif %}
+                {% if not project.live_url and not project.demo_url and not project.github_url %}
+                <p style="color:var(--muted);font-size:0.9rem;">No external links available.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Meta -->
+        <div class="sidebar-card">
+            <h3 class="sidebar-title">Details</h3>
+            <dl style="display:grid;gap:12px;">
+                {% if project.category %}
+                <div>
+                    <dt class="inquiry-label">Category</dt>
+                    <dd class="inquiry-value">{{ project.category.name }}</dd>
+                </div>
+                {% endif %}
+                {% if project.is_concept %}
+                <div>
+                    <dt class="inquiry-label">Type</dt>
+                    <dd class="inquiry-value"><span class="concept-badge" style="font-size:0.7rem;">Concept Project</span></dd>
+                </div>
+                {% endif %}
+                <div>
+                    <dt class="inquiry-label">Status</dt>
+                    <dd class="inquiry-value">{{ 'Published' if project.is_published else 'Draft' }}</dd>
+                </div>
+                <div>
+                    <dt class="inquiry-label">Featured</dt>
+                    <dd class="inquiry-value">{{ 'Yes' if project.is_featured else 'No' }}</dd>
+                </div>
+            </dl>
+        </div>
+    </aside>
+</div>
+
+<!-- Project Navigation -->
+<nav class="project-nav" aria-label="Project navigation">
+    {% if prev_project %}
+    <a href="{{ url_for('public.project_detail', slug=prev_project.slug) }}" class="project-nav-link prev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <div class="project-nav-info">
+            <span class="project-nav-label">Previous Project</span>
+            <span class="project-nav-title">{{ prev_project.name }}</span>
+        </div>
+    </a>
+    {% else %}
+    <div style="width:300px;"></div>
+    {% endif %}
+
+    <a href="{{ url_for('public.projects') }}" class="btn btn-secondary" style="padding:12px 24px;">
+        All Projects
+    </a>
+
+    {% if next_project %}
+    <a href="{{ url_for('public.project_detail', slug=next_project.slug) }}" class="project-nav-link next">
+        <div class="project-nav-info" style="text-align:right;">
+            <span class="project-nav-label">Next Project</span>
+            <span class="project-nav-title">{{ next_project.name }}</span>
+        </div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+    {% else %}
+    <div style="width:300px;"></div>
+    {% endif %}
+</nav>
+
+<!-- CTA -->
+<section class="cta-band">
+    <div class="cta-inner">
+        <h2 class="cta-heading">LIKE THIS <span class="cta-highlight">PROJECT?</span></h2>
+        <div class="cta-buttons">
+            <a href="{{ url_for('public.contact') }}" class="btn btn-yellow btn-lg"><span>Start a Project</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <a href="{{ url_for('public.projects') }}" class="btn btn-secondary btn-lg" style="background:transparent;border-color:var(--cream);color:var(--cream);">View More Work</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

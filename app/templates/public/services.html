@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Services | AAMIR°{% endblock %}
+
+{% block body_class %}page-inner services-page{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<header class="page-header">
+    <div class="container">
+        <span class="page-header-badge badge">SERVICES</span>
+        <h1 class="page-header-title underline-yellow">WHAT I BUILD.</h1>
+        <p class="page-header-desc">End-to-end development services tailored to your business needs. From concept to launch and beyond.</p>
+    </div>
+</header>
+
+<!-- Services List -->
+<section class="services-page">
+    <div class="container">
+        {% from "components/service_icons.html" import service_icon, service_color %}
+        {% if services %}
+        <div class="services-list svc-grid">
+            {% for service in services %}
+            <article class="svc-card" data-reveal style="--svc: {{ service_color(service.icon_key) }}">
+                <div class="svc-head">
+                    <div class="svc-icon">{{ service_icon(service.icon_key) }}</div>
+                    <span class="svc-num" aria-hidden="true">{{ '%02d' % loop.index }}</span>
+                </div>
+                {% if service.image_path %}
+                <img src="{{ url_for('static', filename=service.image_path) }}" alt="" class="svc-image" loading="lazy">
+                {% endif %}
+                <div class="svc-body">
+                    <h2 class="svc-title">{{ service.title }}</h2>
+                    <p class="svc-desc">{{ service.description or 'Custom solution tailored to your needs.' }}</p>
+                    {% if service.feature_list %}
+                    <ul class="svc-features">
+                        {% for feature in service.feature_list %}
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                    <a href="{{ url_for('public.contact', service=service.slug) }}" class="svc-cta">
+                        <span>Get a Quote</span>
+                        <span class="svc-cta-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="card" style="padding:60px;text-align:center;margin-top:48px;">
+            <p style="color:var(--muted);">No services published yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+    <div class="cta-inner">
+        <h2 class="cta-heading">READY TO <span class="cta-highlight">START?</span></h2>
+        <div class="cta-buttons">
+            <a href="{{ url_for('public.contact') }}" class="btn btn-yellow btn-lg"><span>Start a Project</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* svc-tilt: 3D tilt + shine on service cards (mouse devices only) */
+(function () {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.svc-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+            var r = card.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+            card.style.setProperty('--ry', ((x - 0.5) * 12).toFixed(2) + 'deg');
+            card.style.setProperty('--rx', ((0.5 - y) * 10).toFixed(2) + 'deg');
+            card.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+            card.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+        });
+        card.addEventListener('mouseleave', function () {
+            card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg');
+        });
+    });
+})();
+</script>
+{% endblock %}

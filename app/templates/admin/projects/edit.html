@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+
+{% block title %}{% if project %}Edit{% else %}New{% endif %} Project | Admin | AAMIR°{% endblock %}
+
+{% block body_class %}admin-page{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation">
+        <header class="admin-sidebar-header">
+            <a href="{{ url_for('admin.dashboard') }}" class="admin-logo">
+                <span class="logo-text">AAMIR</span>
+                <span class="logo-degree">°</span>
+            </a>
+        </header>
+
+        <nav class="admin-sidebar-nav" aria-label="Admin sections">
+            <div class="admin-nav-section">
+                <h3 class="admin-nav-section-title">Dashboard</h3>
+                <ul class="admin-nav-list">
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.dashboard') }}" class="admin-nav-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                            Overview
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="admin-nav-section">
+                <h3 class="admin-nav-section-title">Content</h3>
+                <ul class="admin-nav-list">
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.projects_list') }}" class="admin-nav-link {% if 'projects' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                            Projects
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.skills_list') }}" class="admin-nav-link {% if 'skills' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            Skills
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.services_list') }}" class="admin-nav-link {% if 'services' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                            Services
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.inquiries_list') }}" class="admin-nav-link {% if 'inquiries' in request.endpoint %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            Inquiries
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="admin-nav-section">
+                <h3 class="admin-nav-section-title">Settings</h3>
+                <ul class="admin-nav-list">
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.profile_settings') }}" class="admin-nav-link {% if request.endpoint == 'admin.profile_settings' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Profile
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.website_settings') }}" class="admin-nav-link {% if request.endpoint == 'admin.website_settings' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            Website
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="{{ url_for('admin.social_links') }}" class="admin-nav-link {% if request.endpoint == 'admin.social_links' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            Social Links
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <footer class="admin-sidebar-footer">
+            <div class="admin-user-info">
+                <div class="admin-user-avatar">{{ session.get('user_email', 'A')[0].upper() }}</div>
+                <div class="admin-user-details">
+                    <div class="admin-user-name">{{ session.get('user_email', 'Admin') }}</div>
+                    <div class="admin-user-role">Administrator</div>
+                </div>
+            </div>
+            <form method="POST" action="{{ url_for('admin.logout') }}">
+                <button type="submit" class="admin-logout-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </button>
+            </form>
+        </footer>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main" role="main">
+        <header class="admin-header">
+            <div class="admin-header-left">
+                <h1 class="admin-header-title">{% if project %}Edit Project{% else %}New Project{% endif %}</h1>
+            </div>
+            <div class="admin-header-actions">
+                <a href="{{ url_for('admin.projects_list') }}" class="btn btn-ghost">Cancel</a>
+                {% if project %}
+                <a href="{{ url_for('public.project_detail', slug=project.slug) }}" target="_blank" class="btn btn-secondary btn-sm">View Live</a>
+                {% endif %}
+            </div>
+        </header>
+
+        <div class="admin-content">
+            <form method="POST" class="admin-form" novalidate>
+                {{ form.hidden_tag() }}
+
+                <div class="form-section">
+                    <h2 class="form-section-title">Basic Information</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            {{ form.name.label(class="form-label") }}
+                            {{ form.name(class="form-input", placeholder="Project name", required=true) }}
+                            {% if form.name.errors %}
+                            <div class="form-error">{{ form.name.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.slug.label(class="form-label") }}
+                            {{ form.slug(class="form-input", placeholder="auto-generated-from-name") }}
+                            <p class="form-hint">Leave empty to auto-generate from name. Use lowercase, numbers and hyphens only.</p>
+                            {% if form.slug.errors %}
+                            <div class="form-error">{{ form.slug.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.short_description.label(class="form-label") }}
+                        {{ form.short_description(class="form-textarea", placeholder="Brief description for project cards (max 500 chars)", rows=3) }}
+                        {% if form.short_description.errors %}
+                        <div class="form-error">{{ form.short_description.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.long_description.label(class="form-label") }}
+                        {{ form.long_description(class="form-textarea", placeholder="Full project description with markdown support", rows=8) }}
+                        <p class="form-hint">Supports basic HTML. This appears on the project detail page.</p>
+                        {% if form.long_description.errors %}
+                        <div class="form-error">{{ form.long_description.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.features.label(class="form-label") }}
+                        {{ form.features(class="form-textarea", placeholder="Feature 1&#10;Feature 2&#10;Feature 3", rows=5) }}
+                        <p class="form-hint">One feature per line. Displayed as a bulleted list on the detail page.</p>
+                        {% if form.features.errors %}
+                        <div class="form-error">{{ form.features.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="form-section-title">Links & Category</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            {{ form.category_id.label(class="form-label") }}
+                            {{ form.category_id(class="form-select") }}
+                            {% if form.category_id.errors %}
+                            <div class="form-error">{{ form.category_id.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.card_color.label(class="form-label") }}
+                            <div class="color-input-wrapper">
+                                {{ form.card_color(class="form-input color-input", placeholder="#4A90E2") }}
+                                <input type="color" id="cardColorPicker" value="{{ form.card_color.data or '#4A90E2' }}" class="color-picker" onchange="document.querySelector('.color-input').value = this.value;">
+                            </div>
+                            <p class="form-hint">Card accent color (hex format).</p>
+                            {% if form.card_color.errors %}
+                            <div class="form-error">{{ form.card_color.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            {{ form.live_url.label(class="form-label") }}
+                            {{ form.live_url(class="form-input", placeholder="https://example.com") }}
+                            {% if form.live_url.errors %}
+                            <div class="form-error">{{ form.live_url.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.demo_url.label(class="form-label") }}
+                            {{ form.demo_url(class="form-input", placeholder="https://demo.example.com") }}
+                            {% if form.demo_url.errors %}
+                            <div class="form-error">{{ form.demo_url.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.github_url.label(class="form-label") }}
+                        {{ form.github_url(class="form-input", placeholder="https://github.com/username/repo") }}
+                        {% if form.github_url.errors %}
+                        <div class="form-error">{{ form.github_url.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="form-section-title">Media & Technologies</h2>
+
+                    <div class="form-group">
+                        {{ form.thumbnail.label(class="form-label") }}
+                        {{ form.thumbnail(class="form-input", placeholder="/images/projects/project-thumb.webp") }}
+                        <p class="form-hint">Path to thumbnail image (relative to static folder). Recommended: 800x600px WebP.</p>
+                        {% if form.thumbnail.errors %}
+                        <div class="form-error">{{ form.thumbnail.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Technologies</label>
+                        <div class="tech-selector">
+                            {% if technologies %}
+                            {% for tech in technologies %}
+                            <label class="tech-tag">
+                                <input type="checkbox" name="technologies" value="{{ tech.id }}" {% if project and tech in project.technologies %}checked{% endif %}>
+                                <span>{{ tech.name }}</span>
+                            </label>
+                            {% endfor %}
+                            {% else %}
+                            <p class="form-hint muted">No technologies defined yet.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Screenshots section -->
+                    {% if project %}
+                    <div class="form-group">
+                        <div class="section-header">
+                            <h3 class="form-section-title">Screenshots</h3>
+                            <a href="{{ url_for('admin.project_images', id=project.id) }}" class="btn btn-secondary btn-sm">Manage Screenshots</a>
+                        </div>
+                        <p class="form-hint">Add project screenshots that appear in the project detail gallery.</p>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-section">
+                    <h2 class="form-section-title">Visibility & Order</h2>
+
+                    <div class="form-row">
+                        <div class="form-group form-checkbox">
+                            {{ form.is_published(class="form-checkbox-input") }}
+                            {{ form.is_published.label(class="form-checkbox-label") }}
+                        </div>
+
+                        <div class="form-group form-checkbox">
+                            {{ form.is_featured(class="form-checkbox-input") }}
+                            {{ form.is_featured.label(class="form-checkbox-label") }}
+                        </div>
+
+                        <div class="form-group form-checkbox">
+                            {{ form.is_concept(class="form-checkbox-input") }}
+                            {{ form.is_concept.label(class="form-checkbox-label") }}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.display_order.label(class="form-label") }}
+                        {{ form.display_order(class="form-input", type="number", min=0) }}
+                        <p class="form-hint">Lower numbers appear first. 0 = first.</p>
+                        {% if form.display_order.errors %}
+                        <div class="form-error">{{ form.display_order.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('admin.projects_list') }}" class="btn btn-ghost">Cancel</a>
+                    <button type="submit" class="btn btn-primary">
+                        <span>Save Project</span>
+                        <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Sync color picker with text input
+    const colorPicker = document.getElementById('cardColorPicker');
+    const colorInput = document.querySelector('.color-input');
+    if (colorPicker && colorInput) {
+        colorInput.addEventListener('input', () => {
+            if (/^#[0-9A-Fa-f]{6}$/.test(colorInput.value)) {
+                colorPicker.value = colorInput.value;
+            }
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}About | AAMIR°{% endblock %}
+
+{% block body_class %}page-inner about-page{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<header class="page-header">
+    <div class="container">
+        <span class="page-header-badge badge">ABOUT</span>
+        <h1 class="page-header-title underline-yellow">THE DEVELOPER BEHIND THE IDEAS.</h1>
+        <p class="page-header-desc">Independent full-stack developer crafting digital solutions that make an impact.</p>
+    </div>
+</header>
+
+<!-- About Page -->
+<section class="about-page">
+    <div class="container">
+        <div class="about-layout">
+            <!-- Portrait Sidebar -->
+            <aside class="about-portrait-section">
+                <div class="about-portrait-wrapper">
+                    {% if static_exists('images/about-photo.gif') %}
+                <img src="{{ url_for('static', filename='images/about-photo.gif') }}" alt="{{ profile.name if profile else 'Aamir' }} coding at his desk" class="about-portrait-img about-photo" loading="eager" width="439" height="390">
+                {% elif profile and profile.portrait_path and static_exists(profile.portrait_path) %}
+                    <img src="{{ url_for('static', filename=profile.portrait_path) }}" alt="{{ profile.name }} - Developer portrait" class="about-portrait-img" loading="eager">
+                    {% else %}
+                    <div class="about-portrait-img portrait-fallback" aria-hidden="true"><span>A°</span></div>
+                    {% endif %}
+                    <div class="about-portrait-info">
+                        <span class="status-dot online" aria-hidden="true"></span>
+                        <div class="info-name">{{ profile.name if profile else 'Aamir' }}</div>
+                        <div class="info-title">{{ profile.designation if profile else 'Full-Stack Developer' }}</div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Content -->
+            <div class="about-content-section">
+                <p class="about-intro">{{ profile.about_intro if profile and profile.about_intro else "I'm Aamir, a developer passionate about building useful digital products, beautiful interfaces and powerful web experiences." }}</p>
+
+                <div class="about-body">
+                    {{ profile.about_body if profile and profile.about_body else "With expertise spanning full-stack development, mobile applications, and e-commerce solutions, I help businesses transform their ideas into reality. I believe in clean code, thoughtful design, and building products that make a difference. Every project is an opportunity to learn something new and push the boundaries of what's possible on the web." }}
+                </div>
+
+                <!-- Approach -->
+                <div class="about-approach">
+                    <h2 class="about-approach-title">How I Work</h2>
+                    <p class="about-approach-text">{{ profile.approach_text if profile and profile.approach_text else "I start by understanding your vision and business goals. Then I design and develop solutions that are scalable, maintainable, and delightful to use. Every project gets the same attention to detail, whether it's a simple landing page or a complex web application. I believe in transparent communication, iterative development, and delivering value at every stage." }}</p>
+
+                    <!-- Process Steps -->
+                    <div class="process-steps" style="margin-top:32px;">
+                        <div class="process-step" data-reveal style="--step: #2563EB">
+                            <div class="process-step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            </div>
+                            <h3 class="process-step-title">Discover</h3>
+                            <p class="process-step-desc">Understand your vision, goals, and requirements through deep conversation and research.</p>
+                        </div>
+                        <div class="process-step" data-reveal style="--step: #DB2777">
+                            <div class="process-step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                            </div>
+                            <h3 class="process-step-title">Design</h3>
+                            <p class="process-step-desc">Create wireframes, prototypes, and visual designs that bring your idea to life.</p>
+                        </div>
+                        <div class="process-step" data-reveal style="--step: #7C3AED">
+                            <div class="process-step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 18 2 12 8 6"/></svg>
+                            </div>
+                            <h3 class="process-step-title">Develop</h3>
+                            <p class="process-step-desc">Build with clean, maintainable code using modern technologies and best practices.</p>
+                        </div>
+                        <div class="process-step" data-reveal style="--step: #16A34A">
+                            <div class="process-step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </div>
+                            <h3 class="process-step-title">Deliver</h3>
+                            <p class="process-step-desc">Launch your product and provide ongoing support for continued success.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                {% if skills_data %}
+                <div class="about-skills">
+                    <h2 class="section-main-heading underline-yellow" style="font-size:1.75rem;">SKILLS & EXPERTISE</h2>
+                    <div class="about-skills-grid sk-grid">
+                        {% from "components/skill_colors.html" import brand_colors %}
+                        {% set cat_colors = {'Programming': '#3776AB', 'Frontend': '#E34F26', 'Backend': '#009688', 'Database': '#4169E1', 'Tools': '#F05032'} %}
+                        {% set cat_icons = {
+                            'Programming': '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+                            'Frontend': '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+                            'Backend': '<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/>',
+                            'Database': '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+                            'Tools': '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'
+                        } %}
+                        {% for cat_name, skills in skills_data.items() %}
+                        <div class="sk-card" data-reveal style="--cat: {{ cat_colors.get(cat_name, '#FDD835') }}">
+                            <div class="sk-head">
+                                <span class="sk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ (cat_icons.get(cat_name) or cat_icons['Programming'])|safe }}</svg></span>
+                                <h3 class="sk-title">{{ cat_name }}</h3>
+                                <span class="sk-count">{{ skills|length }}</span>
+                            </div>
+                            <ul class="sk-list">
+                                {% for skill in skills %}
+                                <li class="sk-item" style="--brand: {{ brand_colors.get(skill.icon_key, '#FDD835') }}">
+                                    <span class="sk-logo">
+                                        {% if skill.icon_key and skill.icon_key not in ['restapi', 'sqlalchemy'] %}
+                                        <i class="devicon devicon-{{ 'react' if skill.icon_key == 'reactnative' else skill.icon_key }}-plain colored" aria-hidden="true"></i>
+                                        {% else %}
+                                        <b>{{ skill.name[:1] }}</b>
+                                        {% endif %}
+                                    </span>
+                                    <span class="sk-name">{{ skill.name }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- CTA -->
+                <div class="about-cta ab-cta">
+                    <p class="ab-cta-text">Like what you see? <span class="cta-highlight">Let's build yours.</span></p>
+                    <div class="ab-cta-btns">
+                        <a href="{{ url_for('public.contact') }}" class="btn btn-yellow btn-lg"><span>Let's Work Together</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                        <a href="{{ url_for('public.projects') }}" class="btn btn-secondary btn-lg ab-cta-ghost">See my work</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

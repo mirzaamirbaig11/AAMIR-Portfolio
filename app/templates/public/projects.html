@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Projects | AAMIR°{% endblock %}
+
+{% block body_class %}page-inner projects-page{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<header class="page-header">
+    <div class="container">
+        <span class="page-header-badge badge">PROJECTS</span>
+        <h1 class="page-header-title underline-yellow">SELECTED WORK.</h1>
+        <p class="page-header-desc">Websites, web apps and concepts I have designed and built.</p>
+    </div>
+</header>
+
+<!-- Projects Page -->
+<section class="projects-page">
+    <div class="container">
+        <!-- Category Filters -->
+        {% if categories %}
+        <div class="projects-filters" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn active" data-category="all" aria-pressed="true">All <span class="filter-count">{{ projects|length }}</span></button>
+            {% for cat in categories %}
+            {% set cat_count = projects|selectattr('category')|selectattr('category.slug', 'equalto', cat.slug)|list|length %}
+            {% if cat_count %}
+            <button class="filter-btn" data-category="{{ cat.slug }}" aria-pressed="false">{{ cat.name }} <span class="filter-count">{{ cat_count }}</span></button>
+            {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Projects Grid -->
+        {% if projects %}
+        <div class="projects-grid">
+            {% for project in projects %}
+            <article class="project-card-large pj-card" data-reveal data-category="{{ project.category.slug if project.category else 'all' }}" style="--cover: {{ project.card_color or '#FDD835' }}">
+                <a href="{{ url_for('public.project_detail', slug=project.slug) }}" class="pj-media" aria-label="View {{ project.name }}">
+                {% if project.thumbnail_path %}
+                <img src="{{ url_for('static', filename=project.thumbnail_path) }}" alt="{{ project.name }} preview" class="project-card-large-thumb" loading="lazy" width="600" height="200">
+                {% else %}
+                <div class="project-cover project-card-large-thumb" style="--cover: {{ project.card_color or '#FDD835' }}" aria-hidden="true">
+                    <span class="project-cover-dots"><i></i><i></i><i></i></span>
+                    <span class="project-cover-name">{{ project.name }}</span>
+                </div>
+                {% endif %}
+                    <span class="pj-overlay"><span>View project <b aria-hidden="true">↗</b></span></span>
+                    {% if project.live_url %}<span class="pj-live">● LIVE</span>{% endif %}
+                </a>
+                <div class="project-card-large-info">
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                        <p class="project-card-large-category">{{ project.category.name if project.category else 'Project' }}</p>
+                        {% if project.is_concept %}
+                        <span class="badge badge-concept" style="font-size:0.65rem;">CONCEPT</span>
+                        {% endif %}
+                    </div>
+                    <h3 class="project-card-large-title">{{ project.name }}</h3>
+                    <p class="project-card-large-desc">{{ project.short_description or project.long_description|truncate(120) if project.long_description else 'No description available.' }}</p>
+
+                    {% if project.technologies %}
+                    <div class="project-card-large-tags">
+                        {% for tech in project.technologies[:4] %}
+                        <span class="project-tag">{{ tech.name }}</span>
+                        {% endfor %}
+                        {% if project.technologies|length > 4 %}
+                        <span class="project-tag" style="background:var(--ink);color:var(--cream);">+{{ project.technologies|length - 4 }}</span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    <div class="project-card-large-footer">
+                        <a href="{{ url_for('public.project_detail', slug=project.slug) }}" class="project-card-large-link pj-btn" aria-label="View {{ project.name }} project details">
+                            <span>View details</span>
+                            <span class="pj-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </a>
+                        {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="pj-visit">Visit site ↗</a>{% endif %}
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        <p class="projects-empty" hidden>No projects in this category yet. <a href="{{ url_for('public.contact') }}">Have one in mind? Let's build it.</a></p>
+        {% else %}
+        <div class="card" style="padding:60px;text-align:center;grid-column:1/-1;">
+            <p style="color:var(--muted);">No published projects yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+    <div class="cta-inner">
+        <h2 class="cta-heading">HAVE A PROJECT <span class="cta-highlight">IN MIND?</span></h2>
+        <div class="cta-buttons">
+            <a href="{{ url_for('public.contact') }}" class="btn btn-yellow btn-lg"><span>Start a Project</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* pj-tilt: 3D tilt + shine on project cards (mouse devices only) */
+(function () {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.pj-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+            var r = card.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+            card.style.setProperty('--ry', ((x - 0.5) * 10).toFixed(2) + 'deg');
+            card.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+            card.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+            card.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+        });
+        card.addEventListener('mouseleave', function () {
+            card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg');
+        });
+    });
+})();
+</script>
+{% endblock %}
