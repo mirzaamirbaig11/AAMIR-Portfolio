@@ -2394,3 +2394,62 @@ img.about-portrait-img.about-photo { aspect-ratio: 439 / 390; object-fit: cover;
 .mobile-nav-link:focus-visible { outline: 2px dashed var(--ink); outline-offset: 2px; }
 .nav-overlay .btn-hire { gap: 10px; font-size: 1.05rem; }
 .nav-overlay .btn-hire .icon-arrow { width: 20px; height: 20px; }
+
+/* Phone: dark bands run edge-to-edge into the black frame (no thin cream gap = no double lines) */
+@media (max-width: 768px) {
+    .services-preview, .skills-preview, .cta-band {
+        margin-left: 0 !important; margin-right: 0 !important;
+        border-radius: 0 !important;
+        padding-left: 6px; padding-right: 6px;
+    }
+    .nav-hamburger { color: var(--ink) !important; }
+    .nav-hamburger svg { stroke: var(--ink); }
+}
+
+/* Phone: no black page frame at all (clean edge-to-edge look) */
+@media (max-width: 768px) {
+    .page-frame::before { display: none !important; }
+    .main-nav::after { display: none !important; }
+    .main-nav { border-bottom: 2px solid var(--ink) !important; }
+}
+
+/* ============ Crumpled paper background (public pages) ============ */
+body.page-home, body.page-inner, body.error-page { background-color: #E4D3C2; }
+body.page-home::before, body.page-inner::before, body.error-page::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: url("../images/paper-bg.jpg") center / cover no-repeat;
+}
+/* sticky nav: see-through paper with a soft blur instead of flat cream */
+body.page-home .main-nav, body.page-inner .main-nav {
+    background: rgba(236, 222, 206, .72) !important;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+/* lighter paper: soft cream wash over the texture */
+body.page-home, body.page-inner, body.error-page { background-color: #F1E6D8; }
+body.page-home::before, body.page-inner::before, body.error-page::before {
+    background:
+        linear-gradient(rgba(248, 241, 230, .55), rgba(248, 241, 230, .55)),
+        url("../images/paper-bg.jpg") center / cover no-repeat;
+}
+body.page-home .main-nav, body.page-inner .main-nav { background: rgba(246, 238, 226, .78) !important; }
+
+/* No black page frame anywhere (laptop + phone) */
+.page-frame::before, .main-nav::after { display: none !important; }
+
+/* FIX: backdrop-filter on the nav trapped the full-screen mobile menu inside the 70px header.
+   Use a solid paper-coloured nav instead, so the menu opens full screen again. */
+body.page-home .main-nav, body.page-inner .main-nav {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    background: #F3EADF !important;
+}
+.mobile-nav-link:focus-visible { outline: none; }
+
+/* Phone menu: smaller, tidier */
+.mobile-nav-link { font-size: 1.55rem !important; padding: 9px 12px !important; gap: 12px; }
+.mobile-nav-link.active { padding-left: 14px !important; box-shadow: 3px 3px 0 var(--ink); }
+.mobile-nav-link::before { font-size: .7rem; }
+.nav-overlay .mobile-nav-content { padding-top: 18px; }
+.nav-overlay .mobile-nav-header { padding-bottom: 14px; margin-bottom: 14px; }
+.nav-overlay .btn-hire { height: 48px; margin: 20px 0 18px; font-size: .95rem; }
+.mobile-social .social-link { width: 42px; height: 42px; }
