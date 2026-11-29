@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>AAMIR° — Freelance Developer</title>
+
+    
+    <meta name="description" content="Independent Full-Stack Developer specializing in modern web applications, mobile apps, and e-commerce solutions.">
+    
+
+    <!-- Open Graph -->
+    
+    <meta property="og:title" content="AAMIR° — Freelance Developer">
+    <meta property="og:description" content="Independent Full-Stack Developer specializing in modern web applications, mobile apps, and e-commerce solutions.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aamir-portfolio.netlify.app/about">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AAMIR° — Freelance Developer">
+    <meta name="twitter:description" content="Independent Full-Stack Developer specializing in modern web applications, mobile apps, and e-commerce solutions.">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://aamir-portfolio.netlify.app/about">
+
+    <!-- Favicon -->
+
+    <link rel="icon" type="image/png" sizes="64x64" href="/static/images/avatar-64.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/images/avatar-180.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+    <!-- Devicon CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/css/tokens.css">
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+
+    
+</head>
+<body class="page-inner about-page">
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Page Frame -->
+    <div class="page-frame">
+        <!-- Navigation -->
+        <nav class="main-nav" role="navigation" aria-label="Main navigation">
+            <div class="nav-inner">
+                <!-- Logo -->
+                <a href="/" class="nav-logo" aria-label="Aamir Home">
+                    <img src="/static/images/avatar-256.png" alt="" class="logo-avatar" width="44" height="44">
+                    <span class="logo-text">AAMIR</span>
+                    <span class="logo-degree">°</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="nav-center">
+                    <ul class="nav-links" role="menubar">
+                        <li role="none"><a href="/" class="nav-link " role="menuitem">Home</a></li>
+                        <li role="none"><a href="/services" class="nav-link " role="menuitem">Services</a></li>
+                        <li role="none"><a href="/projects" class="nav-link " role="menuitem">Projects</a></li>
+                        <li role="none"><a href="/about" class="nav-link active" role="menuitem">About</a></li>
+                        <li role="none"><a href="/hire-me" class="nav-link " role="menuitem">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Hire Me Button -->
+                <a href="/hire-me" class="btn btn-hire" role="button">
+                    <span>Hire Me</span>
+                    <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg class="icon-hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation Overlay -->
+            <div class="nav-overlay" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+                <div class="mobile-nav-content">
+                    <div class="mobile-nav-header">
+                        <a href="/" class="mobile-logo">
+                            <img src="/static/images/avatar-256.png" alt="" class="logo-avatar" width="40" height="40">
+                            <span class="logo-text">AAMIR</span>
+                            <span class="logo-degree">°</span>
+                        </a>
+                        <button class="mobile-close" aria-label="Close menu">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                    <ul class="mobile-nav-links" role="menubar">
+                        <li role="none"><a href="/" class="mobile-nav-link" role="menuitem">Home</a></li>
+                        <li role="none"><a href="/services" class="mobile-nav-link" role="menuitem">Services</a></li>
+                        <li role="none"><a href="/projects" class="mobile-nav-link" role="menuitem">Projects</a></li>
+                        <li role="none"><a href="/about" class="mobile-nav-link active" role="menuitem" aria-current="page">About</a></li>
+                        <li role="none"><a href="/hire-me" class="mobile-nav-link" role="menuitem">Contact</a></li>
+                    </ul>
+                    <a href="/hire-me" class="btn btn-hire btn-full"><span>Hire Me</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                    <div class="mobile-social">
+                        
+                        <a href="https://wa.me/919117429345" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="whatsapp">
+                            
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                            
+                        </a>
+                        
+                        <a href="https://x.com/AamirMi79551506" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="x">
+                            
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-9.98L1.68 2.25h3.858l4.784 6.094 5.764-7.76H18.244z"/></svg>
+                            
+                        </a>
+                        
+                        <a href="https://github.com/mirzaamirbaig11" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="github">
+                            
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.605-3.369-1.343-3.369-1.343-.454-1.157-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.53 2.341 1.088 2.91.832.092-.646.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                            
+                        </a>
+                        
+                        <a href="mailto:mirzaamir9991@gmail.com" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="email">
+                            
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="main-content" role="main" class="main-content">
+            
+                
+            
+
+            
+<!-- Page Header -->
+<header class="page-header">
+    <div class="container">
+        <span class="page-header-badge badge">ABOUT</span>
+        <h1 class="page-header-title underline-yellow">THE DEVELOPER BEHIND THE IDEAS.</h1>
+        <p class="page-header-desc">Independent full-stack developer crafting digital solutions that make an impact.</p>
+    </div>
+</header>
+
+<!-- About Page -->
+<section class="about-page">
+    <div class="container">
+        <div class="about-layout">
+            <!-- Portrait Sidebar -->
+            <aside class="about-portrait-section">
+                <div class="about-portrait-wrapper">
+                    
+                <img src="/static/images/about-photo.gif" alt="Aamir coding at his desk" class="about-portrait-img about-photo" loading="eager" width="439" height="390">
+                
+                    <div class="about-portrait-info">
+                        <span class="status-dot online" aria-hidden="true"></span>
+                        <div class="info-name">Aamir</div>
+                        <div class="info-title">Full-Stack Developer</div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Content -->
+            <div class="about-content-section">
+                <p class="about-intro">I&#39;m Aamir, a developer passionate about building useful digital products, beautiful interfaces and powerful web experiences.</p>
+
+                <div class="about-body">
+                    With expertise spanning full-stack development, mobile applications, and e-commerce solutions, I help businesses transform their ideas into reality. I believe in clean code, thoughtful design, and building products that make a difference. Every project is an opportunity to learn something new and push the boundaries of what&#39;s possible on the web.
+                </div>
+
+                <!-- Approach -->
+                <div class="about-approach">
+                    <h2 class="about-approach-title">How I Work</h2>
+                    <p class="about-approach-text">I start by understanding your vision and business goals. Then I design and develop solutions that are scalable, maintainable, and delightful to use. Every project gets the same attention to detail, whether it&#39;s a simple landing page or a complex web application. I believe in transparent communication, iterative development, and delivering value at every stage.</p>
+
+                    <!-- Process Steps -->
+                    <div class="process-steps" style="margin-top:32px;">
+                        <div class="process-step" data-reveal style="--step: #2563EB">
+                            <div class="process-step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            </div>
+                            <h3 class="process-step-title">Discover</h3>
+                            <p class="process-step-desc">Understand your vision, goals, and requirements through deep conversation and research.</p>
+                        </div>
+                        <div class="process-step" data-reveal style="--step: #DB2777">
+                            <div class="process-step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                            </div>
+                            <h3 class="process-step-title">Design</h3>
+                            <p class="process-step-desc">Create wireframes, prototypes, and visual designs that bring your idea to life.</p>
+                        </div>
+                        <div class="process-step" data-reveal style="--step: #7C3AED">
+                            <div class="process-step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 18 2 12 8 6"/></svg>
+                            </div>
+                            <h3 class="process-step-title">Develop</h3>
+                            <p class="process-step-desc">Build with clean, maintainable code using modern technologies and best practices.</p>
+                        </div>
+                        <div class="process-step" data-reveal style="--step: #16A34A">
+                            <div class="process-step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </div>
+                            <h3 class="process-step-title">Deliver</h3>
+                            <p class="process-step-desc">Launch your product and provide ongoing support for continued success.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                
+                <div class="about-skills">
+                    <h2 class="section-main-heading underline-yellow" style="font-size:1.75rem;">SKILLS & EXPERTISE</h2>
+                    <div class="about-skills-grid sk-grid">
+                        
+                        
+                        
+                        
+                        <div class="sk-card" data-reveal style="--cat: #3776AB">
+                            <div class="sk-head">
+                                <span class="sk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                                <h3 class="sk-title">Programming</h3>
+                                <span class="sk-count">4</span>
+                            </div>
+                            <ul class="sk-list">
+                                
+                                <li class="sk-item" style="--brand: #3776AB">
+                                    <span class="sk-logo">
+                                        
+                                        <i class="devicon devicon-python-plain colored" aria-hidden="true"></i>
+                                        
+                                    </span>
+                                    <span class="sk-name">Python</span>
+                                </li>
+                                
+                                <li class="sk-item" style="--brand: #F7DF1E">
+                                    <span class="sk-logo">
+                                        
+                                        <i class="devicon devicon-javascript-plain colored" aria-hidden="true"></i>
+                                        
+                                    </span>
+                                    <span class="sk-name">JavaScript</span>
+                                </li>
+                                
+                                <li class="sk-item" style="--brand: #3178C6">
+                                    <span class="sk-logo">
+                                        
+                                        <i class="devicon devicon-typescript-plain colored" aria-hidden="true"></i>
+                                        
+                                    </span>
+                                    <span class="sk-name">TypeScript</span>
+                                </li>
+                                
+                                <li class="sk-item" style="--brand: #FDD835">
+                                    <span class="sk-logo">
+                                        
+                                        <b>S</b>
+                                        
+                                    </span>
+                                    <span class="sk-name">SQL</span>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                        
+                        <div class="sk-card" data-reveal style="--cat: #E34F26">
+                            <div class="sk-head">
+                                <span class="sk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+                                <h3 class="sk-title">Frontend</h3>
+                                <span class="sk-count">5</span>
+                            </div>
+                            <ul class="sk-list">
+                                
+                                <li class="sk-item" style="--brand: #E34F26">
+                                    <span class="sk-logo">
+                                        
+                                        <i class="devicon devicon-html5-plain colored" aria-hidden="true"></i>
+                                        
+                                    </span>
+                                    <span class="sk-name">HTML5</span>
+                                </li>
+                                
+                                <li class="sk-item" style="--brand: #1572B6">
+                                    <span class="sk-logo">
+                                        
+                                        <i class="devicon devicon-css3-plain colored" aria-hidden="true"></i>
+                                        
+                                    </span>
+                                    <span class="sk-name">CSS3</span>
+                                </li>
+                                
+                                <li class="sk-item" style="--brand: #61DAFB">
+                                    <span class="sk-logo">
+                                        
+                                        <i class="devicon devicon-react-plain colored" aria-hidden="true"></i>
+                                        
+                                    </span>
+                                    <span class="sk-name">React</span>
+                                </li>
+                                
+                                <li class="sk-item" style="--brand: #61DAFB">
+                                    <span class="sk-logo">
+                                        
+                                        <i class="devicon devicon-react-plain colored" aria-hidden="true"></i>
+                                        
+                                    </span>
+                                    <span class="sk-name">React Native</span>
+                                </li>
+                                
+                                <li class="sk-item" style="--brand: #111111">
+                                    <span class="sk-logo">
+                                        
+                                        <i class="devicon devicon-nextjs-plain colored" aria-hidden="true"></i>
+                                        
+                                    </span>
+                                    <span class="sk-name">Next.js</span>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                        
+                        <div class="sk-card" data-reveal style="--cat: #009688">
+                            <div class="sk-head">
+                                <span class="sk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></span>
+                                <h3 class="sk-title">Backend</h3>
+                                <span class="sk-count">3</span>
+                            </div>
+                            <ul class="sk-list">
+                                
+                                <li class="sk-item" style="--brand: #111111">
+                                    <span class="sk-logo">
+                                        
+                                        <i class="devicon devicon-flask-plain colored" aria-hidden="true"></i>
+                                        
+                                    </span>
+                                    <span class="sk-name">Flask</span>
+                                </li>
+                                
+                                <li class="sk-item" style="--brand: #009688">
+                                    <span class="sk-logo">
+                                        
+                                        <i class="devicon devicon-fastapi-plain colored" aria-hidden="true"></i>
+                                        
+                                    </span>
+                                    <span class="sk-name">FastAPI</span>
+                                </li>
+                                
+                                <li class="sk-item" style="--brand: #FF6C37">
+                                    <span class="sk-logo">
+                                        
+                                        <b>R</b>
+                                        
+                                    </span>
+                                    <span class="sk-name">REST APIs</span>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                        
+                        <div class="sk-card" data-reveal style="--cat: #4169E1">
+                            <div class="sk-head">
+                                <span class="sk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+                                <h3 class="sk-title">Database</h3>
+                                <span class="sk-count">2</span>
+                            </div>
+                            <ul class="sk-list">
+                                
+                                <li class="sk-item" style="--brand: #4169E1">
+                                    <span class="sk-logo">
+                                        
+                                        <i class="devicon devicon-postgresql-plain colored" aria-hidden="true"></i>
+                                        
+                                    </span>
+                                    <span class="sk-name">PostgreSQL</span>
+                                </li>
+                                
+                                <li class="sk-item" style="--brand: #D71F00">
+                                    <span class="sk-logo">
+                                        
+                                        <b>S</b>
+                                        
+                                    </span>
+                                    <span class="sk-name">SQLAlchemy</span>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                        
+                        <div class="sk-card" data-reveal style="--cat: #F05032">
+                            <div class="sk-head">
+                                <span class="sk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+                                <h3 class="sk-title">Tools</h3>
+                                <span class="sk-count">3</span>
+                            </div>
+                            <ul class="sk-list">
+                                
+                                <li class="sk-item" style="--brand: #F05032">
+                                    <span class="sk-logo">
+                                        
+                                        <i class="devicon devicon-git-plain colored" aria-hidden="true"></i>
+                                        
+                                    </span>
+                                    <span class="sk-name">Git</span>
+                                </li>
+                                
+                                <li class="sk-item" style="--brand: #181717">
+                                    <span class="sk-logo">
+                                        
+                                        <i class="devicon devicon-github-plain colored" aria-hidden="true"></i>
+                                        
+                                    </span>
+                                    <span class="sk-name">GitHub</span>
+                                </li>
+                                
+                                <li class="sk-item" style="--brand: #007ACC">
+                                    <span class="sk-logo">
+                                        
+                                        <i class="devicon devicon-vscode-plain colored" aria-hidden="true"></i>
+                                        
+                                    </span>
+                                    <span class="sk-name">VS Code</span>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+
+                <!-- CTA -->
+                <div class="about-cta ab-cta">
+                    <p class="ab-cta-text">Like what you see? <span class="cta-highlight">Let's build yours.</span></p>
+                    <div class="ab-cta-btns">
+                        <a href="/hire-me" class="btn btn-yellow btn-lg"><span>Let's Work Together</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                        <a href="/projects" class="btn btn-secondary btn-lg ab-cta-ghost">See my work</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer" role="contentinfo">
+            <div class="ft-marquee" aria-hidden="true">
+                <div class="ft-track">
+                    <span>LET'S BUILD SOMETHING GREAT <i>✦</i> WEBSITES <i>✦</i> MOBILE APPS <i>✦</i> ONLINE STORES <i>✦</i> DASHBOARDS <i>✦</i> </span><span>LET'S BUILD SOMETHING GREAT <i>✦</i> WEBSITES <i>✦</i> MOBILE APPS <i>✦</i> ONLINE STORES <i>✦</i> DASHBOARDS <i>✦</i> </span>
+                </div>
+            </div>
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a href="/" class="footer-logo">
+                        <span class="logo-text">AAMIR</span>
+                        <span class="logo-degree">°</span>
+                    </a>
+                    <p class="footer-tagline ft-tagline">Independent Developer &amp; Digital Solutions.<br>Turning ideas into digital reality.</p>
+                    <a href="/hire-me" class="ft-cta">Start a project <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="footer-links">
+                    <p class="ft-head">Explore</p>
+                    <nav aria-label="Footer navigation">
+                        <ul>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/services">Services</a></li>
+                            <li><a href="/projects">Projects</a></li>
+                            <li><a href="/about">About</a></li>
+                            <li><a href="/hire-me">Contact</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="footer-social">
+                        
+                        <a href="https://wa.me/919117429345" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="whatsapp">
+                            
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                            
+                        </a>
+                        
+                        <a href="https://x.com/AamirMi79551506" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="x">
+                            
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-9.98L1.68 2.25h3.858l4.784 6.094 5.764-7.76H18.244z"/></svg>
+                            
+                        </a>
+                        
+                        <a href="https://github.com/mirzaamirbaig11" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="github">
+                            
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.605-3.369-1.343-3.369-1.343-.454-1.157-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.53 2.341 1.088 2.91.832.092-.646.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                            
+                        </a>
+                        
+                        <a href="mailto:mirzaamir9991@gmail.com" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="email">
+                            
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            
+                        </a>
+                        
+                    </div>
+                </div>
+
+                <div class="footer-contact">
+                    <p class="ft-head">Get in touch</p>
+                    
+                    <a href="mailto:mirzaamir9991@gmail.com" class="footer-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        <span>mirzaamir9991@gmail.com</span>
+                    </a>
+                    
+                    
+                    <a href="tel:+91 9117429345" class="footer-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span>+91 9117429345</span>
+                    </a>
+                    
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 AAMIR°. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" aria-label="Back to top" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="/static/js/main.js" defer></script>
+    
+</body>
+</html>

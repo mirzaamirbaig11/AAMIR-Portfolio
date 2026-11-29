@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>AAMIR° — Freelance Developer</title>
+
+    
+
+    <!-- Open Graph -->
+    
+    <meta property="og:title" content="AAMIR° — Freelance Developer">
+    <meta property="og:description" content="Independent Full-Stack Developer">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aamir-portfolio.netlify.app/this-page-does-not-exist">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AAMIR° — Freelance Developer">
+    <meta name="twitter:description" content="Independent Full-Stack Developer">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://aamir-portfolio.netlify.app/this-page-does-not-exist">
+
+    <!-- Favicon -->
+
+    <link rel="icon" type="image/png" sizes="64x64" href="/static/images/avatar-64.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/images/avatar-180.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+    <!-- Devicon CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/css/tokens.css">
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+
+    
+</head>
+<body class="error-page">
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Page Frame -->
+    <div class="page-frame">
+        <!-- Navigation -->
+        <nav class="main-nav" role="navigation" aria-label="Main navigation">
+            <div class="nav-inner">
+                <!-- Logo -->
+                <a href="/" class="nav-logo" aria-label="Aamir Home">
+                    <img src="/static/images/avatar-256.png" alt="" class="logo-avatar" width="44" height="44">
+                    <span class="logo-text">AAMIR</span>
+                    <span class="logo-degree">°</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="nav-center">
+                    <ul class="nav-links" role="menubar">
+                        <li role="none"><a href="/" class="nav-link " role="menuitem">Home</a></li>
+                        <li role="none"><a href="/services" class="nav-link " role="menuitem">Services</a></li>
+                        <li role="none"><a href="/projects" class="nav-link " role="menuitem">Projects</a></li>
+                        <li role="none"><a href="/about" class="nav-link " role="menuitem">About</a></li>
+                        <li role="none"><a href="/hire-me" class="nav-link " role="menuitem">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Hire Me Button -->
+                <a href="/hire-me" class="btn btn-hire" role="button">
+                    <span>Hire Me</span>
+                    <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg class="icon-hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation Overlay -->
+            <div class="nav-overlay" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+                <div class="mobile-nav-content">
+                    <div class="mobile-nav-header">
+                        <a href="/" class="mobile-logo">
+                            <img src="/static/images/avatar-256.png" alt="" class="logo-avatar" width="40" height="40">
+                            <span class="logo-text">AAMIR</span>
+                            <span class="logo-degree">°</span>
+                        </a>
+                        <button class="mobile-close" aria-label="Close menu">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                    <ul class="mobile-nav-links" role="menubar">
+                        <li role="none"><a href="/" class="mobile-nav-link" role="menuitem">Home</a></li>
+                        <li role="none"><a href="/services" class="mobile-nav-link" role="menuitem">Services</a></li>
+                        <li role="none"><a href="/projects" class="mobile-nav-link" role="menuitem">Projects</a></li>
+                        <li role="none"><a href="/about" class="mobile-nav-link" role="menuitem">About</a></li>
+                        <li role="none"><a href="/hire-me" class="mobile-nav-link" role="menuitem">Contact</a></li>
+                    </ul>
+                    <a href="/hire-me" class="btn btn-hire btn-full"><span>Hire Me</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                    <div class="mobile-social">
+                        
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="main-content" role="main" class="main-content">
+            
+                
+            
+
+            
+<div class="error-container">
+    <div class="error-content">
+        <h1 class="error-code">404</h1>
+        <h2 class="error-title">Page Not Found</h2>
+        <p class="error-description">Sorry, we couldn't find the page you're looking for. It might have been moved or doesn't exist.</p>
+        <a href="/" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back to Home
+        </a>
+    </div>
+</div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer" role="contentinfo">
+            <div class="ft-marquee" aria-hidden="true">
+                <div class="ft-track">
+                    <span>LET'S BUILD SOMETHING GREAT <i>✦</i> WEBSITES <i>✦</i> MOBILE APPS <i>✦</i> ONLINE STORES <i>✦</i> DASHBOARDS <i>✦</i> </span><span>LET'S BUILD SOMETHING GREAT <i>✦</i> WEBSITES <i>✦</i> MOBILE APPS <i>✦</i> ONLINE STORES <i>✦</i> DASHBOARDS <i>✦</i> </span>
+                </div>
+            </div>
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a href="/" class="footer-logo">
+                        <span class="logo-text">AAMIR</span>
+                        <span class="logo-degree">°</span>
+                    </a>
+                    <p class="footer-tagline ft-tagline">Independent Developer &amp; Digital Solutions.<br>Turning ideas into digital reality.</p>
+                    <a href="/hire-me" class="ft-cta">Start a project <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="footer-links">
+                    <p class="ft-head">Explore</p>
+                    <nav aria-label="Footer navigation">
+                        <ul>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/services">Services</a></li>
+                            <li><a href="/projects">Projects</a></li>
+                            <li><a href="/about">About</a></li>
+                            <li><a href="/hire-me">Contact</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="footer-social">
+                        
+                    </div>
+                </div>
+
+                <div class="footer-contact">
+                    <p class="ft-head">Get in touch</p>
+                    
+                    
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 AAMIR°. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" aria-label="Back to top" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="/static/js/main.js" defer></script>
+    
+</body>
+</html>
